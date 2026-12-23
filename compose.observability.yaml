@@ -1,0 +1,21 @@
+services:
+  influxdb:
+    image: influxdb:2.7
+    ports: ["127.0.0.1:8086:8086"]
+    environment:
+      DOCKER_INFLUXDB_INIT_MODE: setup
+      DOCKER_INFLUXDB_INIT_USERNAME: "${INFLUX_ADMIN:?required}"
+      DOCKER_INFLUXDB_INIT_PASSWORD: "${INFLUX_PASSWORD:?required}"
+      DOCKER_INFLUXDB_INIT_ORG: "${INFLUX_ORG:?required}"
+      DOCKER_INFLUXDB_INIT_BUCKET: "${INFLUX_BUCKET:?required}"
+      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: "${INFLUX_TOKEN:?required}"
+    volumes: ["influx_data:/var/lib/influxdb2"]
+  grafana:
+    image: grafana/grafana:11.6.0
+    ports: ["127.0.0.1:3000:3000"]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: "${GRAFANA_PASSWORD:?required}"
+    volumes: ["grafana_data:/var/lib/grafana"]
+volumes:
+  influx_data:
+  grafana_data:

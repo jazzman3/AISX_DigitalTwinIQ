@@ -1,0 +1,26 @@
+{
+  "train_rows": 3564,
+  "test_rows": 806,
+  "train_trajectories": 96,
+  "test_trajectories": 24,
+  "model": {
+    "mae_hours": 7.898,
+    "rmse_hours": 9.775,
+    "precision_24h": 0.916,
+    "recall_24h": 0.828,
+    "tp": 164,
+    "fp": 15,
+    "fn": 34
+  },
+  "baseline": {
+    "mae_hours": 28.719,
+    "rmse_hours": 34.413,
+    "precision_24h": 0.0,
+    "recall_24h": 0.0,
+    "tp": 0,
+    "fp": 0,
+    "fn": 198
+  },
+  "split": "entire trajectory, every fifth trajectory held out",
+  "data": "synthetic only"
+}

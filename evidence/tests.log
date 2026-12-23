@@ -1,0 +1,28 @@
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_audit (test_twin.API.test_audit) ... ok
+test_auth (test_twin.API.test_auth) ... ok
+test_benchmark (test_twin.API.test_benchmark) ... ok
+test_duplicate_conflict (test_twin.API.test_duplicate_conflict) ... ok
+test_external_rul_unavailable (test_twin.API.test_external_rul_unavailable) ... ok
+test_ingest_cannot_seed (test_twin.API.test_ingest_cannot_seed) ... ok
+test_outoforder (test_twin.API.test_outoforder) ... ok
+test_queue_api (test_twin.API.test_queue_api) ... ok
+test_review (test_twin.API.test_review) ... ok
+test_role (test_twin.API.test_role) ... ok
+test_scenario_no_telemetry_mutation (test_twin.API.test_scenario_no_telemetry_mutation) ... ok
+test_seed (test_twin.API.test_seed) ... ok
+test_tenant (test_twin.API.test_tenant) ... ok
+test_validation (test_twin.API.test_validation) ... ok
+test_failure (test_twin.Engine.test_failure) ... ok
+test_model_beats_baseline (test_twin.Engine.test_model_beats_baseline) ... ok
+test_physics_monotonic (test_twin.Engine.test_physics_monotonic) ... ok
+test_queue (test_twin.Engine.test_queue) ... ok
+test_reproducible (test_twin.Engine.test_reproducible) ... ok
+test_scenario (test_twin.Engine.test_scenario) ... ok
+test_split (test_twin.Engine.test_split) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.907s
+
+OK

@@ -1,0 +1,45 @@
+# Create Secret digitaltwiniq-config and PVC digitaltwiniq-data before applying.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: digitaltwiniq}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {app: digitaltwiniq}
+  template:
+    metadata:
+      labels: {app: digitaltwiniq}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+      - name: twin
+        image: digitaltwiniq:1.0.0
+        envFrom: [{secretRef: {name: digitaltwiniq-config}}]
+        env: [{name: TWIN_DB, value: /app/state/twin.db}]
+        ports: [{containerPort: 8000}]
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities: {drop: ["ALL"]}
+        resources:
+          requests: {cpu: 200m, memory: 256Mi}
+          limits: {cpu: "2", memory: 1Gi}
+        volumeMounts: [{name: data, mountPath: /app/state}]
+        readinessProbe:
+          httpGet: {path: /health, port: 8000}
+        livenessProbe:
+          httpGet: {path: /health, port: 8000}
+      volumes: [{name: data, persistentVolumeClaim: {claimName: digitaltwiniq-data}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: digitaltwiniq}
+spec:
+  type: ClusterIP
+  selector: {app: digitaltwiniq}
+  ports: [{port: 8000, targetPort: 8000}]

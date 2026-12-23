@@ -1,0 +1,54 @@
+{
+  "version": "synthetic-ridge-v1",
+  "seed": 2026,
+  "mean": [
+    0.5289241466750857,
+    1.0422487978611685,
+    0.13541915462970575,
+    1.1426882266367377,
+    0.8119497516242231
+  ],
+  "std": [
+    0.27594053408755853,
+    0.5110174295678139,
+    0.06824460267820956,
+    0.15566517258122797,
+    0.10099472569136439
+  ],
+  "coef": [
+    59.026315208308155,
+    -1.6095603521077038,
+    -53.16726294770462,
+    -17.33197818581739,
+    92.14662618183513,
+    -97.10237785233801
+  ],
+  "median": 54.70978422388718,
+  "residual_p90_hours": 15.85,
+  "evaluation": {
+    "train_rows": 3564,
+    "test_rows": 806,
+    "train_trajectories": 96,
+    "test_trajectories": 24,
+    "model": {
+      "mae_hours": 7.898,
+      "rmse_hours": 9.775,
+      "precision_24h": 0.916,
+      "recall_24h": 0.828,
+      "tp": 164,
+      "fp": 15,
+      "fn": 34
+    },
+    "baseline": {
+      "mae_hours": 28.719,
+      "rmse_hours": 34.413,
+      "precision_24h": 0.0,
+      "recall_24h": 0.0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 198
+    },
+    "split": "entire trajectory, every fifth trajectory held out",
+    "data": "synthetic only"
+  }
+}

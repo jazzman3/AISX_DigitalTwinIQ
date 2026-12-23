@@ -1,0 +1,4 @@
+<?xml version="1.0"?>
+<sdf version="1.9"><world name="twin_lab"><gravity>0 0 -9.81</gravity>
+<model name="pump_surrogate"><static>true</static><link name="body"><visual name="housing"><geometry><cylinder><radius>0.4</radius><length>0.8</length></cylinder></geometry><material><ambient>0.1 0.55 0.55 1</ambient><diffuse>0.1 0.55 0.55 1</diffuse></material></visual><collision name="housing"><geometry><cylinder><radius>0.4</radius><length>0.8</length></cylinder></geometry></collision></link></model>
+</world></sdf>
